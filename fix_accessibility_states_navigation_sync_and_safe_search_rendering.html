@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГБОУ ХО «Геническая школа №4» — Официальный сайт</title>
+  <style>
+    /* Базовые токены строгого административно-государственного стиля */
+    :root {
+      --bg-page: #f3f4f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8f9fb;
+      --primary: #1b2c42;
+      --primary-hover: #122031;
+      --primary-soft: #eef2f6;
+      --accent: #334e68;
+      --text-main: #18222f;
+      --text-muted: #52606d;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius: 2px;
+      --font-scale: 1;
+    }
+
+    /* Режимы версии для слабовидящих */
+    body.a11y-large { --font-scale: 1.15; }
+    body.a11y-xlarge { --font-scale: 1.3; }
+    body.a11y-contrast {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --primary: #000000;
+      --primary-hover: #1e293b;
+      --primary-soft: #e2e8f0;
+      --accent: #000000;
+      --text-main: #000000;
+      --text-muted: #1e293b;
+      --border: #000000;
+      --border-light: #334155;
+    }
+    body.a11y-no-images .decor-img { display: none !important; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.55;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Верхняя служебная панель */
+    .topbar {
+      background-color: var(--primary);
+      color: #e2e8f0;
+      font-size: calc(12px * var(--font-scale));
+      border-bottom: 1px solid #0f172a;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+      padding: 4px 0;
+    }
+
+    .topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      padding: 2px 8px;
+      font-size: calc(11.5px * var(--font-scale));
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+
+    .topbar-btn:hover,
+    .topbar-btn.active {
+      background-color: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      text-decoration: none;
+    }
+
+    .topbar-link {
+      color: #e2e8f0;
+    }
+
+    .topbar-link:hover {
+      color: #ffffff;
+    }
+
+    /* Панель настроек версии для слабовидящих */
+    .a11y-panel {
+      display: none;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: calc(12.5px * var(--font-scale));
+    }
+
+    .a11y-panel.open {
+      display: block;
+    }
+
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-strict {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-strict:hover,
+    .btn-strict.active-mode {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .btn-strict.primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-strict.primary:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Шапка организации */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .emblem-box {
+      width: 64px;
+      height: 74px;
+      border: 1.5px solid var(--primary);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      color: var(--primary);
+      border-radius: var(--radius);
+    }
+
+    .emblem-code {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    .emblem-sub {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 3px;
+      color: var(--text-muted);
+    }
+
+    .org-meta-top {
+      font-size: calc(11.5px * var(--font-scale));
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .org-title {
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .org-requisites {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+    }
+
+    .header-contacts {
+      text-align: right;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      border-left: 1px solid var(--border-light);
+      padding-left: 18px;
+    }
+
+    .header-contacts strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Главное меню и выпадающее меню «Сведения об образовательной организации» */
+    .main-nav {
+      background-color: var(--bg-subtle);
+      border-bottom: 2px solid var(--primary);
+      position: relative;
+      z-index: 40;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .nav-item {
+      position: relative;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .nav-item:first-child {
+      border-left: 1px solid var(--border-light);
+    }
+
+    .nav-link {
+      display: block;
+      padding: 10px 14px;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 500;
+      color: var(--text-main);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 340px;
+      max-width: 440px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      z-index: 100;
+      list-style: none;
+    }
+
+    .nav-item.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .dropdown-menu li:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .dropdown-menu button:hover {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Основной двухколоночный макет */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      padding: 20px 0 32px;
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    /* Таблица сведений об организации */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13px * var(--font-scale));
+    }
+
+    .info-table th,
+    .info-table td {
+      border: 1px solid var(--border-light);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table th {
+      width: 34%;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Важные объявления */
+    .notice-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .notice-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .notice-row:first-child {
+      padding-top: 0;
+    }
+
+    .notice-date {
+      font-size: calc(11.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Рубрикатор и лента новостей */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 4px 10px;
+      font-size: calc(12px * var(--font-scale));
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .news-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .news-item:first-child {
+      padding-top: 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .news-tag {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 600;
+      border-radius: var(--radius);
+    }
+
+    .news-heading {
+      font-size: calc(15.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .news-heading:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .news-excerpt {
+      font-size: calc(13.5px * var(--font-scale));
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Формы и виджеты правой колонки */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: calc(13px * var(--font-scale));
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .archive-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .archive-btn {
+      width: 100%;
+      text-align: left;
+      padding: 5px 8px;
+      font-size: calc(12px * var(--font-scale));
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .archive-btn:hover,
+    .archive-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .banner-link {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      margin-bottom: 8px;
+      font-size: calc(12.5px * var(--font-scale));
+      border-radius: var(--radius);
+    }
+
+    .banner-link:last-child {
+      margin-bottom: 0;
+    }
+
+    .banner-link:hover {
+      background-color: var(--primary-soft);
+      text-decoration: none;
+    }
+
+    .banner-link strong {
+      display: block;
+      color: var(--primary);
+      font-size: calc(13px * var(--font-scale));
+    }
+
+    .banner-link span {
+      color: var(--text-muted);
+      font-size: calc(11.5px * var(--font-scale));
+    }
+
+    /* Подвал */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--primary);
+      padding: 18px 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+
+    /* Модальное окно публикации */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 2px 8px;
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+
+    .modal-close:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .modal-body {
+      padding: 16px;
+      font-size: calc(13.5px * var(--font-scale));
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      border: 1px solid var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    .status-msg.visible {
+      display: block;
+    }
+
+    @media (max-width: 920px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+      .header-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .header-contacts {
+        text-align: left;
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border-light);
+        padding-top: 10px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Верхняя служебная панель -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <button type="button" class="topbar-btn" id="toggleA11yBtn" aria-expanded="false">Версия для слабовидящих</button>
+        <a href="#reception-panel" class="topbar-link">Электронная приёмная</a>
+        <a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer" class="topbar-link">Сообщество ВК (club218888557)</a>
+      </div>
+      <div class="topbar-group">
+        <span>Официальный информационный ресурс образовательной организации</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Панель параметров версии для слабовидящих -->
+  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="Настройки версии для слабовидящих">
+    <div class="container a11y-controls">
+      <strong>Размер шрифта:</strong>
+      <button type="button" class="btn-strict active-mode" data-font="normal">100%</button>
+      <button type="button" class="btn-strict" data-font="large">115%</button>
+      <button type="button" class="btn-strict" data-font="xlarge">130%</button>
+      <strong>Оформление:</strong>
+      <button type="button" class="btn-strict" id="toggleContrastBtn">Высокая контрастность</button>
+      <button type="button" class="btn-strict" id="toggleImagesBtn">Скрыть декоративные элементы</button>
+      <button type="button" class="btn-strict" id="resetA11yBtn">Сбросить настройки</button>
+    </div>
+  </div>
+
+  <!-- Шапка образовательной организации -->
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="emblem-box decor-img" aria-hidden="true">
+        <div class="emblem-code">№ 4</div>
+        <div class="emblem-sub">ГБОУ ХО</div>
+      </div>
+
+      <div>
+        <div class="org-meta-top">Государственное бюджетное общеобразовательное учреждение Херсонской области</div>
+        <h1 class="org-title">«Геническая школа №4 Генического муниципального округа»</h1>
+        <div class="org-requisites">
+          Адрес: 275500, Херсонская обл., г. Геническ, ул. Лазурная, д. 5 &nbsp;|&nbsp;
+          ИНН: 9500018852 &nbsp;|&nbsp;
+          ОГРН: 1239500007680
+        </div>
+      </div>
+
+      <div class="header-contacts">
+        <div><strong>Руководитель:</strong> Семёнов Анатолий Александрович</div>
+        <div><strong>Сообщество ВК:</strong> <a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer">vk.ru/club218888557</a></div>
+        <div><strong>Учредитель:</strong> Министерство образования и науки Херсонской области</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главное навигационное меню -->
+  <nav class="main-nav" aria-label="Основная навигация">
+    <div class="container">
+      <ul class="nav-list" id="mainNavList">
+        <li class="nav-item">
+          <button type="button" class="nav-link active" data-view="main">Главная</button>
+        </li>
+        <li class="nav-item" id="svedDropdownItem">
+          <button type="button" class="nav-link" id="svedDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            Сведения об образовательной организации ▾
+          </button>
+          <ul class="dropdown-menu" id="svedDropdownMenu" role="menu"></ul>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" data-view="news">Новости</button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" data-view="contacts">Контакты и реквизиты</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Основной двухколоночный контент -->
+  <div class="container main-layout">
+    <!-- Левая колонка -->
+    <main id="primaryColumn">
+      <!-- Динамический блок выбранного подраздела «Сведения об ОО» или раздела -->
+      <section class="panel" id="dynamicSectionPanel" style="display: none;">
+        <div class="panel-header">
+          <h2 class="panel-title" id="dynamicSectionTitle">Раздел</h2>
+          <button type="button" class="btn-strict" id="closeDynamicSectionBtn">На главную</button>
+        </div>
+        <div class="panel-body" id="dynamicSectionBody"></div>
+      </section>
+
+      <!-- Основные сведения об организации -->
+      <section class="panel" id="orgOverviewPanel">
+        <div class="panel-header">
+          <h2 class="panel-title">Основные сведения об образовательной организации</h2>
+          <span style="font-size: 12px; color: var(--text-muted);">Приказ Рособрнадзора № 1493</span>
+        </div>
+        <div class="panel-body">
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>Полное наименование</th>
+                <td>Государственное бюджетное общеобразовательное учреждение Херсонской области «Геническая школа №4 Генического муниципального округа»</td>
+              </tr>
+              <tr>
+                <th>Сокращённое наименование</th>
+                <td>ГБОУ ХО «Геническая школа №4»</td>
+              </tr>
+              <tr>
+                <th>Место нахождения</th>
+                <td>275500, Херсонская область, г. Геническ, ул. Лазурная, д. 5</td>
+              </tr>
+              <tr>
+                <th>Руководитель</th>
+                <td>Семёнов Анатолий Александрович, директор</td>
+              </tr>
+              <tr>
+                <th>ИНН / ОГРН</th>
+                <td>9500018852 / 1239500007680</td>
+              </tr>
+              <tr>
+                <th>Официальная страница ВК</th>
+                <td><a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer">https://vk.ru/club218888557</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Важные объявления -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Важные объявления</h2>
+        </div>
+        <div class="panel-body">
+          <div class="notice-row">
+            <div class="notice-date">Актуальная информация</div>
+            <div>Официальные публикации, фотоотчёты и оперативные сообщения образовательной организации размещаются в сообществе ВКонтакте: <a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer">vk.ru/club218888557</a>.</div>
+          </div>
+          <div class="notice-row">
+            <div class="notice-date">Обращения граждан</div>
+            <div>Направить обращение или вопрос администрации можно через форму электронной приёмной в правой колонке страницы.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Новостная лента -->
+      <section class="panel" id="newsPanel">
+        <div class="panel-header">
+          <h2 class="panel-title">Новости и события школы</h2>
+          <span id="newsCounter" style="font-size: 12px; color: var(--text-muted);"></span>
+        </div>
+        <div class="panel-body">
+          <div class="filter-bar" id="categoryFilterBar" role="group" aria-label="Фильтр новостей по рубрикам">
+            <button type="button" class="filter-btn active" data-category="all">Все рубрики</button>
+            <button type="button" class="filter-btn" data-category="Воспитательная работа">Воспитательная работа</button>
+            <button type="button" class="filter-btn" data-category="Учебная деятельность">Учебная деятельность</button>
+            <button type="button" class="filter-btn" data-category="Общешкольные события">Общешкольные события</button>
+          </div>
+          <div id="newsFeedContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Правая боковая колонка -->
+    <aside id="sidebarColumn">
+      <!-- Поиск по сайту -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Поиск по сайту</h2>
+        </div>
+        <div class="panel-body">
+          <form id="siteSearchForm" class="search-row">
+            <input type="text" id="siteSearchInput" class="form-control" placeholder="Ключевое слово или раздел..." aria-label="Ключевое слово или раздел" />
+            <button type="submit" class="btn-strict primary">Найти</button>
+          </form>
+          <div id="searchResultsBox" style="margin-top: 10px; font-size: 12.5px;"></div>
+        </div>
+      </section>
+
+      <!-- Электронная приёмная -->
+      <section class="panel" id="reception-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Электронная приёмная</h2>
+        </div>
+        <div class="panel-body">
+          <form id="receptionForm">
+            <div class="form-group">
+              <label class="form-label" for="senderName">ФИО заявителя *</label>
+              <input type="text" id="senderName" class="form-control" required placeholder="Иванов Иван Иванович" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderContact">Контактный e-mail или телефон *</label>
+              <input type="text" id="senderContact" class="form-control" required placeholder="name@example.ru или +7..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderMessage">Текст обращения *</label>
+              <textarea id="senderMessage" class="form-control" required placeholder="Укажите суть обращения..."></textarea>
+            </div>
+            <button type="submit" class="btn-strict primary" style="width: 100%;">Отправить обращение</button>
+            <div class="status-msg" id="receptionStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Архив новостей -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Архив новостей</h2>
+        </div>
+        <div class="panel-body">
+          <ul class="archive-list" id="archiveList">
+            <li><button type="button" class="archive-btn" data-month="2026-12">Декабрь 2026</button></li>
+            <li><button type="button" class="archive-btn" data-month="2026-11">Ноябрь 2026</button></li>
+            <li><button type="button" class="archive-btn" data-month="2026-10">Октябрь 2026</button></li>
+            <li><button type="button" class="archive-btn" data-month="2026-09">Сентябрь 2026</button></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Официальные ресурсы -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Официальные ресурсы</h2>
+        </div>
+        <div class="panel-body">
+          <a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer" class="banner-link">
+            <strong>Сообщество ВКонтакте</strong>
+            <span>ГБОУ ХО «Геническая школа №4» (club218888557)</span>
+          </a>
+          <a href="https://edu.gov.ru/" target="_blank" rel="noopener noreferrer" class="banner-link">
+            <strong>Минпросвещения России</strong>
+            <span>Министерство просвещения Российской Федерации</span>
+          </a>
+          <a href="https://www.gosuslugi.ru/" target="_blank" rel="noopener noreferrer" class="banner-link">
+            <strong>Портал Госуслуг</strong>
+            <span>Государственные и муниципальные услуги</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>ГБОУ ХО «Геническая школа №4 Генического муниципального округа»</strong><br />
+        275500, Херсонская обл., г. Геническ, ул. Лазурная, д. 5 &nbsp;|&nbsp; ИНН 9500018852 &nbsp;|&nbsp; ОГРН 1239500007680
+      </div>
+      <div>
+        Руководитель: Семёнов Анатолий Александрович<br />
+        Сообщество ВКонтакте: <a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer">vk.ru/club218888557</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно просмотра публикации -->
+  <div class="modal-backdrop" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Публикация</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">Закрыть</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 14 обязательных подразделов «Сведения об образовательной организации»
+    const svedSections = [
+      {
+        title: "Основные сведения",
+        summary: "ГБОУ ХО «Геническая школа №4 Генического муниципального округа». Адрес: 275500, Херсонская обл., г. Геническ, ул. Лазурная, д. 5. ИНН 9500018852, ОГРН 1239500007680."
+      },
+      {
+        title: "Структура и органы управления образовательной организацией",
+        summary: "Управление образовательной организацией осуществляется в соответствии с законодательством Российской Федерации и уставом ГБОУ ХО «Геническая школа №4»."
+      },
+      {
+        title: "Документы",
+        summary: "Устав образовательной организации, локальные нормативные акты, отчёты о результатах самообследования и предписания органов надзора размещаются в официальном разделе документов."
+      },
+      {
+        title: "Образование",
+        summary: "Реализуемые уровни общего образования, формы обучения, нормативные сроки освоения программ, учебные планы и календарные учебные графики."
+      },
+      {
+        title: "Образовательные стандарты и требования",
+        summary: "Образовательная деятельность ведётся в соответствии с федеральными государственными образовательными стандартами (ФГОС)."
+      },
+      {
+        title: "Руководство. Педагогический состав",
+        summary: "Директор образовательной организации — Семёнов Анатолий Александрович. Сведения о педагогических работниках обновляются в установленном порядке."
+      },
+      {
+        title: "Материально-техническое обеспечение и оснащённость. Доступная среда",
+        summary: "Сведения об оборудованных учебных кабинетах, объектах для проведения практических занятий, библиотеке, спортивных объектах и условиях доступности для лиц с ОВЗ."
+      },
+      {
+        title: "Стипендии и меры поддержки обучающихся",
+        summary: "Информация о мерах социальной и материальной поддержки обучающихся в соответствии с действующим законодательством."
+      },
+      {
+        title: "Платные образовательные услуги",
+        summary: "Сведения о порядке оказания платных образовательных услуг (при наличии соответствующих договоров и локальных актов)."
+      },
+      {
+        title: "Финансово-хозяйственная деятельность",
+        summary: "Информация об объёме финансового обеспечения образовательной деятельности и расходовании бюджетных средств."
+      },
+      {
+        title: "Вакантные места для приёма (перевода) обучающихся",
+        summary: "Сведения о наличии свободных мест по классам и параллелям обучения уточняются в администрации образовательной организации."
+      },
+      {
+        title: "Доступная среда",
+        summary: "Специальные условия для получения образования детьми-инвалидами и обучающимися с ограниченными возможностями здоровья."
+      },
+      {
+        title: "Международное сотрудничество",
+        summary: "Сведения о заключённых и планируемых соглашениях с иностранными и международными организациями по вопросам образования и науки."
+      },
+      {
+        title: "Организация питания в образовательной организации",
+        summary: "Информация об условиях организации питания обучающихся, меню и контроле качества школьного питания."
+      }
+    ];
+
+    // Новостные материалы с рубриками и месяцами архива
+    const newsData = [
+      {
+        id: 1,
+        title: "Информационная повестка ГБОУ ХО «Геническая школа №4»",
+        category: "Общешкольные события",
+        month: "2026-12",
+        dateLabel: "Декабрь 2026",
+        excerpt: "Актуальные объявления, хроника школьных мероприятий и фотоматериалы публикуются на официальной странице школы ВКонтакте.",
+        fullText: "Официальная страница ГБОУ ХО «Геническая школа №4 Генического муниципального округа» в социальной сети ВКонтакте доступна по адресу https://vk.ru/club218888557. На странице размещаются сообщения об учебных событиях, воспитательной работе и важных уведомлениях для родителей и обучающихся."
+      },
+      {
+        id: 2,
+        title: "Воспитательная работа и участие обучающихся в общественной жизни",
+        category: "Воспитательная работа",
+        month: "2026-11",
+        dateLabel: "Ноябрь 2026",
+        excerpt: "Классные часы, тематические акции, патриотическое воспитание и взаимодействие с родительским сообществом.",
+        fullText: "Воспитательная работа в ГБОУ ХО «Геническая школа №4» направлена на гражданско-патриотическое воспитание, развитие ученического самоуправления, профилактику правонарушений и вовлечение школьников в общественно значимые инициативы."
+      },
+      {
+        id: 3,
+        title: "Организация учебного процесса и методическая работа",
+        category: "Учебная деятельность",
+        month: "2026-10",
+        dateLabel: "Октябрь 2026",
+        excerpt: "Текущая успеваемость, предметные недели, подготовка к промежуточной и государственной итоговой аттестации.",
+        fullText: "Учебный процесс организован в соответствии с утверждённым календарным учебным графиком и рабочими программами учебных предметов. По вопросам организации обучения можно обратиться в администрацию школы или направить запрос через электронную приёмную."
+      },
+      {
+        id: 4,
+        title: "Начало учебного года в ГБОУ ХО «Геническая школа №4»",
+        category: "Общешкольные события",
+        month: "2026-09",
+        dateLabel: "Сентябрь 2026",
+        excerpt: "Организационные собрания, формирование списков классов и инструктажи по безопасности для обучающихся.",
+        fullText: "В начале учебного года проведены вводные инструктажи по охране труда, пожарной безопасности, правилам дорожного движения и информационной безопасности, а также организационные встречи с родителями обучающихся."
+      }
+    ];
+
+    let activeCategory = "all";
+    let activeMonth = null;
+
+    // Формирование выпадающего списка из 14 подразделов
+    const dropdownMenu = document.getElementById("svedDropdownMenu");
+    const dropdownItem = document.getElementById("svedDropdownItem");
+    const dropdownBtn = document.getElementById("svedDropdownBtn");
+
+    function closeDropdown() {
+      dropdownItem.classList.remove("open");
+      dropdownBtn.setAttribute("aria-expanded", "false");
+    }
+
+    svedSections.forEach((sec) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "none");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "menuitem");
+      btn.textContent = sec.title;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
+        dropdownBtn.classList.add("active");
+        openDynamicSection(sec.title, `<p>${sec.summary}</p>`);
+        closeDropdown();
+      });
+      li.appendChild(btn);
+      dropdownMenu.appendChild(li);
+    });
+
+    dropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = dropdownItem.classList.toggle("open");
+      dropdownBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", () => {
+      closeDropdown();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dropdownItem.classList.contains("open")) {
+        closeDropdown();
+        dropdownBtn.focus();
+      }
+    });
+
+    // Управление динамическим разделом и навигацией
+    const dynamicPanel = document.getElementById("dynamicSectionPanel");
+    const dynamicTitle = document.getElementById("dynamicSectionTitle");
+    const dynamicBody = document.getElementById("dynamicSectionBody");
+    const closeDynamicBtn = document.getElementById("closeDynamicSectionBtn");
+
+    function setActiveNav(viewName) {
+      document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
+      const target = document.querySelector(`.nav-link[data-view="${viewName}"]`);
+      if (target) target.classList.add("active");
+    }
+
+    function openDynamicSection(title, htmlContent) {
+      dynamicTitle.textContent = title;
+      dynamicBody.innerHTML = htmlContent;
+      dynamicPanel.style.display = "block";
+      dynamicPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeDynamicSection() {
+      dynamicPanel.style.display = "none";
+      setActiveNav("main");
+    }
+
+    closeDynamicBtn.addEventListener("click", closeDynamicSection);
+
+    document.querySelectorAll(".nav-link[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const view = btn.dataset.view;
+        setActiveNav(view);
+        if (view === "main") {
+          dynamicPanel.style.display = "none";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (view === "news") {
+          dynamicPanel.style.display = "none";
+          document.getElementById("newsPanel").scrollIntoView({ behavior: "smooth" });
+        } else if (view === "contacts") {
+          openDynamicSection(
+            "Контакты и официальные реквизиты",
+            `
+              <table class="info-table">
+                <tbody>
+                  <tr><th>Полное наименование</th><td>ГБОУ ХО «Геническая школа №4 Генического муниципального округа»</td></tr>
+                  <tr><th>Адрес</th><td>275500, Херсонская обл., г. Геническ, ул. Лазурная, д. 5</td></tr>
+                  <tr><th>Руководитель</th><td>Семёнов Анатолий Александрович (директор)</td></tr>
+                  <tr><th>ИНН / ОГРН</th><td>9500018852 / 1239500007680</td></tr>
+                  <tr><th>Страница ВКонтакте</th><td><a href="https://vk.ru/club218888557" target="_blank" rel="noopener noreferrer">https://vk.ru/club218888557</a></td></tr>
+                </tbody>
+              </table>
+            `
+          );
+        }
+      });
+    });
+
+    // Рендер новостей с фильтрацией по рубрикам и архиву
+    const newsFeedContainer = document.getElementById("newsFeedContainer");
+    const newsCounter = document.getElementById("newsCounter");
+
+    function renderNews() {
+      const filtered = newsData.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchMonth = !activeMonth || item.month === activeMonth;
+        return matchCat && matchMonth;
+      });
+
+      newsCounter.textContent = `Записей: ${filtered.length}`;
+      if (filtered.length === 0) {
+        newsFeedContainer.innerHTML = "<p style='color: var(--text-muted);'>Публикации по выбранным параметрам не найдены.</p>";
+        return;
+      }
+
+      newsFeedContainer.innerHTML = "";
+      filtered.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "news-item";
+        article.innerHTML = `
+          <div class="news-meta">
+            <span>${item.dateLabel}</span>
+            <span class="news-tag">${item.category}</span>
+          </div>
+          <h3 class="news-heading">${item.title}</h3>
+          <p class="news-excerpt">${item.excerpt}</p>
+          <button type="button" class="btn-strict read-more-btn">Подробнее</button>
+        `;
+        article.querySelector(".news-heading").addEventListener("click", () => openNewsModal(item));
+        article.querySelector(".read-more-btn").addEventListener("click", () => openNewsModal(item));
+        newsFeedContainer.appendChild(article);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderNews();
+      });
+    });
+
+    document.querySelectorAll(".archive-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const month = btn.dataset.month;
+        if (activeMonth === month) {
+          activeMonth = null;
+          btn.classList.remove("active");
+        } else {
+          activeMonth = month;
+          document.querySelectorAll(".archive-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        }
+        renderNews();
+      });
+    });
+
+    // Модальное окно просмотра публикации
+    const newsModal = document.getElementById("newsModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    let lastFocusedElement = null;
+
+    function openNewsModal(item) {
+      lastFocusedElement = document.activeElement;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = "";
+
+      const metaDiv = document.createElement("div");
+      metaDiv.style.cssText = "font-size: 12px; color: var(--text-muted); margin-bottom: 10px;";
+      metaDiv.textContent = `${item.dateLabel} | ${item.category}`;
+
+      const textP = document.createElement("p");
+      textP.style.marginBottom = "12px";
+      textP.textContent = item.fullText;
+
+      const vkP = document.createElement("p");
+      vkP.style.cssText = "font-size: 12.5px; color: var(--text-muted);";
+      vkP.appendChild(document.createTextNode("Официальное сообщество: "));
+      const vkLink = document.createElement("a");
+      vkLink.href = "https://vk.ru/club218888557";
+      vkLink.target = "_blank";
+      vkLink.rel = "noopener noreferrer";
+      vkLink.textContent = "vk.ru/club218888557";
+      vkP.appendChild(vkLink);
+
+      modalBody.appendChild(metaDiv);
+      modalBody.appendChild(textP);
+      modalBody.appendChild(vkP);
+
+      newsModal.classList.add("open");
+      closeModalBtn.focus();
+    }
+
+    function closeNewsModal() {
+      if (!newsModal.classList.contains("open")) return;
+      newsModal.classList.remove("open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
+
+    closeModalBtn.addEventListener("click", closeNewsModal);
+    newsModal.addEventListener("click", (e) => {
+      if (e.target === newsModal) closeNewsModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && newsModal.classList.contains("open")) {
+        closeNewsModal();
+      }
+    });
+
+    // Поиск по подразделам «Сведения об ОО» и новостям
+    const searchForm = document.getElementById("siteSearchForm");
+    const searchInput = document.getElementById("siteSearchInput");
+    const searchResultsBox = document.getElementById("searchResultsBox");
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim().toLowerCase();
+      searchResultsBox.innerHTML = "";
+
+      if (!q) {
+        const hint = document.createElement("span");
+        hint.style.color = "var(--text-muted)";
+        hint.textContent = "Введите запрос для поиска.";
+        searchResultsBox.appendChild(hint);
+        return;
+      }
+
+      const matches = [];
+      svedSections.forEach((s) => {
+        if (s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q)) {
+          matches.push({ label: `[Сведения] ${s.title}`, text: s.summary });
+        }
+      });
+      newsData.forEach((n) => {
+        if (n.title.toLowerCase().includes(q) || n.fullText.toLowerCase().includes(q)) {
+          matches.push({ label: `[Новость] ${n.title}`, text: n.fullText });
+        }
+      });
+
+      if (matches.length === 0) {
+        const empty = document.createElement("span");
+        empty.style.color = "var(--text-muted)";
+        empty.textContent = "Совпадений не найдено.";
+        searchResultsBox.appendChild(empty);
+        return;
+      }
+
+      matches.slice(0, 6).forEach((m) => {
+        const div = document.createElement("div");
+        div.style.marginBottom = "6px";
+        const link = document.createElement("a");
+        link.href = "#";
+        link.textContent = m.label;
+        link.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const p = document.createElement("p");
+          p.textContent = m.text;
+          const wrapper = document.createElement("div");
+          wrapper.appendChild(p);
+          openDynamicSection(m.label, wrapper.innerHTML);
+        });
+        div.appendChild(link);
+        searchResultsBox.appendChild(div);
+      });
+    });
+
+    // Электронная приёмная
+    const receptionForm = document.getElementById("receptionForm");
+    const receptionStatus = document.getElementById("receptionStatus");
+    const senderName = document.getElementById("senderName");
+    const senderContact = document.getElementById("senderContact");
+    const senderMessage = document.getElementById("senderMessage");
+
+    receptionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!senderName.value.trim() || !senderContact.value.trim() || !senderMessage.value.trim()) {
+        receptionStatus.textContent = "Заполните все обязательные поля обращения.";
+        receptionStatus.classList.add("visible");
+        return;
+      }
+      receptionStatus.textContent = "Обращение зарегистрировано в форме отправки. Для оперативной связи также доступно сообщество vk.ru/club218888557.";
+      receptionStatus.classList.add("visible");
+      receptionForm.reset();
+    });
+
+    // Версия для слабовидящих
+    const toggleA11yBtn = document.getElementById("toggleA11yBtn");
+    const a11yPanel = document.getElementById("a11yPanel");
+    toggleA11yBtn.addEventListener("click", () => {
+      const open = a11yPanel.classList.toggle("open");
+      toggleA11yBtn.classList.toggle("active", open);
+      toggleA11yBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    const fontButtons = document.querySelectorAll("[data-font]");
+    fontButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fontButtons.forEach((b) => b.classList.remove("active-mode"));
+        btn.classList.add("active-mode");
+        document.body.classList.remove("a11y-large", "a11y-xlarge");
+        if (btn.dataset.font === "large") document.body.classList.add("a11y-large");
+        if (btn.dataset.font === "xlarge") document.body.classList.add("a11y-xlarge");
+      });
+    });
+
+    const toggleContrastBtn = document.getElementById("toggleContrastBtn");
+    toggleContrastBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("a11y-contrast");
+      toggleContrastBtn.classList.toggle("active-mode", active);
+    });
+
+    const toggleImagesBtn = document.getElementById("toggleImagesBtn");
+    toggleImagesBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("a11y-no-images");
+      toggleImagesBtn.classList.toggle("active-mode", active);
+    });
+
+    document.getElementById("resetA11yBtn").addEventListener("click", () => {
+      document.body.classList.remove("a11y-large", "a11y-xlarge", "a11y-contrast", "a11y-no-images");
+      fontButtons.forEach((b) => b.classList.toggle("active-mode", b.dataset.font === "normal"));
+      toggleContrastBtn.classList.remove("active-mode");
+      toggleImagesBtn.classList.remove("active-mode");
+    });
+
+    renderNews();
+  </script>
+</body>
+</html>
